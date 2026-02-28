@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mind Grid - Sign Up</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Mind Grid - Sign Up</h1>
+    <nav>
+        <a href="index.html">Home</a>
+    </nav>
+</header>
+
+<section>
+
+    <h2>Create Account</h2>
+
+    <form onsubmit="return validateForm()">
+
+        <input type="text" id="name" placeholder="Full Name" required><br><br>
+
+        <input type="email" id="email" placeholder="Email Address" required><br><br>
+
+        <input type="password" id="password" placeholder="Password" required><br><br>
+
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" required><br><br>
+
+        <select id="role" required>
+            <option value="">Select Role</option>
+            <option>Club Member</option>
+            <option>President</option>
+            <option>Vice President</option>
+            <option>Secretary</option>
+            <option>Treasurer</option>
+            <option>Project Coordinator</option>
+            <option>Skills Coordinator</option>
+            <option>Skills Lead for Communication</option>
+        </select>
+
+        <br><br>
+
+        <div class="button-container">
+            <button type="submit">Sign Up</button>
+        </div>
+
+    </form>
+
+    <p id="message"></p>
+
+</section>
+
+<script>
+function validateForm() {
+    let allowedEmails = [
+"felintreesa.t067@gmail.com",
+"mettuvarshitha995@gmail.com",
+"mahithanakidi17@gmail.com",
+"monishamalluri8@gmail.com",
+"katakamrajasri@gmail.com",
+"jakkanisamyuktha6@gmail.com",
+"spandanakammari84@gmail.com",
+"rampallibhavya11@gmail.com",
+"evarshitha2007@gmail.com",
+"katakamjahnavi06@gmail.com",
+"sreechandanamogalgiddi@gmail.com",
+"kollojumadhulika@gmail.com",
+"aluguvellivyshnavi07@gmail.com",
+"yeruva.ashley2606@gmail.com",
+"sreejakotte306@gmail.com",
+"bhavanaavuti4@gmail.com",
+"pravalikakonda05@gmail.com",
+"kalakondashashirekha2006@gmail.com",
+"karatlapellylakshmisai@gmail.com",
+"yadagiriadapa141@gmail.com",
+"hasini.likki@gmail.com",
+"tanushchowdarypolina@gmail.com",
+"kamalladinesh2006@gmail.com",
+"varshithgudumasu176@gmail.com",
+"kilarihasini07@gmail.com",
+"jelladivya13@gmail.com",
+"madhupriyasripatho086@gmail.com",
+"roshithasri126@gmail.com",
+"jahnaviishi@gmail.com",
+"rajeshwarreddy270407@gmail.com",
+"pranaysamuel.sarilla@gmail.com",
+"ramcharanx09@gmail.com",
+"bejugamacherry@gmail.com",
+"boinishivasai48@gmail.com",
+"varmaharika4@gmail.com",
+"thontivishnu@gmail.com",
+"sowmyareddymandadi23@gmail.com",
+"srihithach007@gmail.com",
+"sriramgovindu25@gmail.com",
+"tarunyepuri07@gmail.com",
+"itzmekrishna.257@gmail.com",
+"komaliparitala00@gmail.com",
+"varshavenigalla2006@gmail.com",
+"reddysamith@gmail.com",
+"anjali.a2610@gmail.com",
+"gudipelliharshitha@gmail.com",
+"vigneshmanthani@gmail.com",
+"thatimanvishmonu@gmail.com",
+"cb4856550@gmail.com",
+"pranvat13@gmail.com",
+"avulasamba05@gmail.com",
+"akshitha312006@gmail.com",
+"nuthivinay0@gmail.com",
+"srivinayareddy.09@gmail.com",
+"jeendrucharitha16@gmail.com",
+"korleparapraneetha@gmail.com",
+"vijaypabbathi2@gmail.com"
+];
+
+    let email = document.getElementById("email").value.trim().toLowerCase();
+    let password = document.getElementById("password").value;
+    let confirmPassword = document.getElementById("confirmPassword").value;
+
+    if (!allowedEmails.includes(email)) {
+        document.getElementById("message").innerText = "You are not authorized to register.";
+        document.getElementById("message").style.color = "red";
+        return false;
+    }
+
+    if (password !== confirmPassword) {
+        document.getElementById("message").innerText = "Passwords do not match!";
+        document.getElementById("message").style.color = "red";
+        return false;
+    }
+    document.getElementById("message").innerText = "Account Created Successfully!";
+    document.getElementById("message").style.color = "lightgreen";
+
+    localStorage.setItem("loggedIn", "yes");
+
+    setTimeout(function() {
+        window.location.href = "home.html";
+    }, 1000);
+
+    return false;
+}
+</script>
+</body>
+</html>

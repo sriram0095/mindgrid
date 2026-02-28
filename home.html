@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mind Grid - Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>
+if (localStorage.getItem("loggedIn") !== "yes") {
+    window.location.href = "index.html";
+}
+</script>
+
+
+<header>
+    <h1>Mind Grid</h1>
+    <nav>
+    <a href="home.html">Home</a>
+    <a href="members.html">Members</a>
+    <a href="announcements.html">Announcements</a>
+    <a href="finance.html">Finance</a>
+    <a href="about.html">About</a>
+    <a href="index.html" id="signupLink">Sign Up</a>
+    <a href="#" id="logoutLink" style="display:none;">Logout</a>
+</nav>
+</header>
+
+<section>
+
+    <h2>Welcome to Mind Grid</h2>
+    <p>
+        Mind Grid is a dynamic student-driven club focused on innovation,
+        collaboration, and skill development. We empower students to grow
+        technically, creatively, and professionally.
+    </p>
+
+    <br><br>
+
+    <h2>What We Do</h2>
+    <ul>
+        <li>🚀 Conduct technical workshops and coding sessions</li>
+        <li>💡 Organize idea brainstorming and innovation challenges</li>
+        <li>🤝 Promote teamwork and leadership activities</li>
+        <li>📊 Work on real-world projects and problem solving</li>
+    </ul>
+
+    <br><br>
+
+    <h2>Our Impact</h2>
+    <table>
+        <tr>
+            <th>Total Members</th>
+            <th>Events Conducted</th>
+            <th>Projects Completed</th>
+        </tr>
+        <tr>
+            <td style="text-align: center;">60+</td>
+            <td style="text-align: center;">15+</td>
+            <td style="text-align: center;">10+</td>
+        </tr>
+    </table>
+
+    <br><br>
+
+    <h2>Join Us</h2>
+    <p>
+        Be part of a community that believes in innovation and collaboration.
+        Together, we transform ideas into impactful solutions.
+    </p>
+
+</section>
+<script>
+window.onload = function() {
+
+    const signupLink = document.getElementById("signupLink");
+    const logoutLink = document.getElementById("logoutLink");
+
+    if (localStorage.getItem("loggedIn") === "yes") {
+        signupLink.style.display = "none";
+        logoutLink.style.display = "inline";
+    } else {
+        signupLink.style.display = "inline";
+        logoutLink.style.display = "none";
+    }
+
+    logoutLink.addEventListener("click", function() {
+        localStorage.removeItem("loggedIn");
+        window.location.href = "index.html";
+    });
+
+};
+</script>
+</body>
+</html>
